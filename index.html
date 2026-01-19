@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiro Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin: 10px 0;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            min-height: 50px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Kiro is Working!</h1>
+        
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button onclick="greet()">Say Hello</button>
+        <button onclick="showTime()">Show Current Time</button>
+        <button onclick="calculate()">Calculate 1+2+3...+100</button>
+        
+        <div id="output"></div>
+    </div>
+
+    <script>
+        function greet() {
+            const name = document.getElementById('nameInput').value || 'Friend';
+            document.getElementById('output').innerHTML = `
+                <h2>Hello, ${name}! 👋</h2>
+                <p>Kiro created this page successfully!</p>
+            `;
+        }
+
+        function showTime() {
+            const now = new Date();
+            document.getElementById('output').innerHTML = `
+                <h2>⏰ Current Time</h2>
+                <p>${now.toLocaleString()}</p>
+            `;
+        }
+
+        function calculate() {
+            const sum = Array.from({length: 100}, (_, i) => i + 1).reduce((a, b) => a + b, 0);
+            document.getElementById('output').innerHTML = `
+                <h2>🧮 Calculation Result</h2>
+                <p>Sum of 1 to 100 = <strong>${sum}</strong></p>
+            `;
+        }
+    </script>
+</body>
+</html>
